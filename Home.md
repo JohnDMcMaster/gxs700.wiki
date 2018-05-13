@@ -4,15 +4,15 @@ Quick start guide to getting the sensor working.  Basically, follow sections bel
     - Force a capture to verify the sensor works
     - Fire x-rays at sensor to test full functionality
 
-[[https://github.com/JohnDMcMaster/uvscada/tree/master/gxs700|driver here]]
+[driver here](https://github.com/JohnDMcMaster/uvscada/tree/master/gxs700)
 
-[[https://siliconpr0n.org/nuc/doku.php?id=gendex:gxs700|Sensor info]]
+[Sensor info](https://siliconpr0n.org/nuc/doku.php?id=gendex:gxs700)
 
-====== WARNING ======
+# WARNING
 
 x-rays are dangerous…make sure you know what you are doing.  Not responsible for death, injury etc
 
-====== Supported devices ======
+# Supported devices
 
 ^ Image  ^ Vendor  ^ Product                ^ Works?    ^ Notes                                                    ^
 |        | Gendex  | GXS700 small (type 1)  | Yes       | Linux VM problematic from Windows VMWare and VirtualBox  |
@@ -23,7 +23,7 @@ x-rays are dangerous…make sure you know what you are doing.  Not responsible f
 I don't know if any other vendors (ex: schick) use the same hardware
 
 
-====== Installation ======
+# Installation
 
 Prereq:
 
@@ -54,7 +54,7 @@ Do (I'll improve this as people run into problems):
       * Optional: test sensor by forcing a capture
 
 
-====== Force capture ======
+# Force capture
 
 This step tests the sensor without actually firing x-rays at it.  This is also useful for calibrating sensor defects
 
@@ -81,7 +81,7 @@ Suggest you force a capture first to verify your sensor is working
       - Currently also writes capture_000.bin but will probably remove this soon
     - You have your first x-ray!
 
-====== Diagnostic dump ======
+# Diagnostic dump
 
 Please do this and send me the result.  This helps me understand the sensors better to provide better support
 
@@ -92,7 +92,7 @@ Send me the directory "dump" that it creates.  If you are going to send me data 
 [[https://siliconpr0n.org/nuc/doku.php?id=gendex:gxs700_dump|Reference dumps]]
 
 
-====== Troubleshooting ======
+# Troubleshooting
 
 Troubleshooting:
 
@@ -126,7 +126,7 @@ Misc:
 
 See also: GXS700 general troubleshooting
 
-====== Decoding ======
+# Decoding
 
 decode.py has a "-e" option to do histogram equalization.  This often brings out additional detail by re-mapping from 16 bit grayscale to shifted 8 bit grayscale.  This works because humans can see 8 bits much easier than 16.  TOOD: could we display usable 16 bit images by using two colors?
 
@@ -142,7 +142,7 @@ NOTE: future revisions may require .png input instead of .bin
 
 I haven't messed with the default trigger settings but I suspect you could do very low x-ray triggering if desirable
 
-====== x-ray fire ======
+# x-ray fire
 
 I use a Gendex GE-100 x-ray head.  I've found these readily available for <$75 on both eBay and Craigslist.  This accepts near line level AC inputs for both HV and filament making this easy to control from commodity variacs.
 
@@ -165,11 +165,11 @@ I recommend you use a hard wired ethernet line and have a way to cut power to th
 
 TODO: use WPS7 scripting capability to make switch throws atomic
 
-====== Calibration ======
+# Calibration
 
 Takes raw, uncalibrated images.  I've been asked a few times if I could provide calibration files for the Windows driver or could even use their calibration files on my driver.  However, I'm not really interested in supporting their proprietary format. If someone submits a patch though I'll probably merge it in.
 
-===== cal.py flow =====
+## cal.py flow
 
 Quick scheme to get rid of the worst artifacts
 
@@ -184,7 +184,7 @@ Notes:
   * As of this writing no bad pixel replacement is done
 
 
-==== 1: Capture dark field ====
+### 1: Capture dark field
 
 First, take a dark field capture using something like:
 
@@ -199,7 +199,7 @@ And histogram equalized looks like this:
 {{:uvscada:gxs700:cal:dfe.jpg?300|}}
 
 
-==== 2: Capture flat field ====
+### 2: Capture flat field
 
 Now make sure the sensor and the x-ray head have the exact same position and settings you will use to take your actual image capture. Make sure there is nothing in the beam and do a standard capture (and also firing the x-ray head):
 
@@ -216,14 +216,14 @@ Which might look like this when histogram equalized:
 For best results you should also let the sensor and x-ray head sit a while to warm up. I'm not sure how long matters, but maybe 10 minutes would be good
 
 
-==== 3: Capture data ====
+### 3: Capture data
 
 ie using capture.py or xray_plan_cli.py
 
 Put your sample in and use the exact setup as the flat field to capture data. Don't move the sensor or x-ray head
 
 
-==== 4: Correct images ====
+### 4: Correct images
 
 run something like
 
@@ -251,11 +251,11 @@ And it with histogram equalization:
 
 {{:uvscada:gxs700:cal:ex_out_e.jpg?300|}}
 
-====== Quality ======
+# Quality
 
 I haven't played around too much with trying to maximize quality.  One thing that's clear though is that the sensor should be as close as possible to the object to be x-rayed.  The tube to sample distance doesn't seem to matter as much
 
-====== Stitching ======
+# Stitching
 
 stitch.sh has an example workflow using pr0ntools (panotools).  At the core its using mask.py to generate transparency masked images to use the full, albeit irregular, sensor area.
 
