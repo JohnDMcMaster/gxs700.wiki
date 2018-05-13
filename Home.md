@@ -42,7 +42,7 @@ Do (I'll improve this as people run into problems):
     - $ sudo apt-get install -y git python-pip
       * Also maybe: sudo apt-get install -y python-serial python-numpy python-PIL
     - $ sudo pip install libusb1
-    - $ git clone [[https://github.com/JohnDMcMaster/uvscada.git|https://github.com/JohnDMcMaster/uvscada.git]]
+    - $ git clone https://github.com/JohnDMcMaster/uvscada.git
     - $ cd uvscada
     - $ ln -s $PWD/uvscada gxs700/
     - $ ./gxs700/udev.sh
@@ -89,7 +89,7 @@ Please do this and send me the result.  This helps me understand the sensors bet
 
 Send me the directory "dump" that it creates.  If you are going to send me data from multiple sensors, please move the directory before re-running as it will overwrite.
 
-[[https://siliconpr0n.org/nuc/doku.php?id=gendex:gxs700_dump|Reference dumps]]
+[Reference dumps](https://siliconpr0n.org/nuc/doku.php?id=gendex:gxs700_dump)
 
 
 # Troubleshooting
