@@ -60,6 +60,9 @@ This step tests the sensor without actually firing x-rays at it.  This is also u
 
 {{:uvscada:gxs700:good.png?300}}
 
+![](http://siliconpr0n.org/wiki/lib/exe/fetch.php?cache=&media=uvscada:gxs700:good.png)
+
+
     - $ python gxs700/capture.py -f -e
     - Check which you got:
       * Waiting for image: expected response.  Continue below
