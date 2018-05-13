@@ -138,7 +138,7 @@ $ python decode.py -e capture_004.bin capture_004e.png
 
 NOTE: future revisions may require .png input instead of .bin
 
-* x-ray trigger
+# x-ray trigger
 
 I haven't messed with the default trigger settings but I suspect you could do very low x-ray triggering if desirable
 
