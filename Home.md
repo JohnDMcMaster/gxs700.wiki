@@ -1,3 +1,11 @@
+# THIS IS A TEST PAGE
+
+Testing if its feasible to import things from sipr0n. However, adding images seems onerous
+
+# Begin
+
+
+
 Quick start guide to getting the sensor working.  Basically, follow sections below to:
 
     - Install software
