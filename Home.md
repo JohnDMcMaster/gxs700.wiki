@@ -67,7 +67,7 @@ This step tests the sensor without actually firing x-rays at it.  This is also u
     - It should have written capture_000_e.png to the current directory
     - You should see an image roughly resembling the noise of the reference above.  If you do, your sensor probably works
 
-====== X-ray capture ======
+* X-ray capture
 
 {{:uvscada:gxs700:sample.jpg?300}}
 
